@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ModelProvider } from "@/context/ModelContext";
-import { Inter } from "next/font/google";
-import { cn } from "@/lib/utils";
+import { Inter, Outfit } from "next/font/google";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
   title: "Aura3D - Premium Model Viewer",
@@ -17,13 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className={`min-h-screen antialiased`}>
+    <html lang="en">
+      <body className={`${inter.variable} ${outfit.variable} min-h-screen antialiased`}>
         <ModelProvider>
           {children}
         </ModelProvider>

@@ -3,6 +3,7 @@
 import React from "react";
 import Uploader from "@/components/Uploader";
 import { useModel } from "@/context/ModelContext";
+import Image from "next/image";
 
 export default function Home() {
   const { setModel } = useModel();
@@ -62,10 +63,13 @@ export default function Home() {
               className="group glass-panel p-4 cursor-pointer max-w-100 w-full hover:border-indigo-500/50 transition-all hover:-translate-y-2"
             >
               <div className="aspect-video rounded-xl bg-zinc-900 overflow-hidden mb-4 border border-white/5 relative">
-                <img 
+                <Image 
                   src={model.image} 
                   alt={model.name}
-                  className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                  width={500}
+                  height={500}
+                  // fill
+                  className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4">

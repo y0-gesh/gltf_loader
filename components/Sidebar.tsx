@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import { useModel } from "@/context/ModelContext";
+import { useModel, type EnvironmentPreset } from "@/context/ModelContext";
 import Link from "next/link";
 
 const Sidebar = () => {
   const { environment, setEnvironment, intensity, setIntensity, autoRotate, setAutoRotate } = useModel();
 
-  const environments = [
-    "city", "sunset", "studio", "warehouse", "park", "night", "apartment"
+  const environments: EnvironmentPreset[] = [
+    "city", "sunset", "studio", "warehouse", "park", "night", "apartment", "lobby"
   ];
 
   return (

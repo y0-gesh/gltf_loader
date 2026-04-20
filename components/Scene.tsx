@@ -1,34 +1,18 @@
 // components/Scene.tsx
 'use client';
 
-import React, { Suspense, useState, useEffect } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Stats, Environment } from '@react-three/drei';
 import GLTFModel from './GLTFModel';
-
-import duck from '@/public/models/Duck.glb';
 
 interface SceneProps {
   modelPath?: string;
 }
 
-const Scene: React.FC<SceneProps> = ({ modelPath }) => {
+const Scene: React.FC<SceneProps> = ({ modelPath = "/models/Duck.glb" }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [modelExists, setModelExists] = useState(false);
-
-  useEffect(() => {
-    const checkModel = async () => {
-      const exists = await duck;
-      setModelExists(exists);
-      if (!exists) {
-        setError(`Model not found`);
-        setLoading(false);
-      }
-    };
-    
-    checkModel();
-  }, []);
 
   const handleLoad = () => {
     setLoading(false);
@@ -47,9 +31,7 @@ const Scene: React.FC<SceneProps> = ({ modelPath }) => {
         <div className="absolute inset-0 flex items-center justify-center bg-gray-100 bg-opacity-80 z-10">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-2 text-gray-700">
-              {modelExists ? 'Loading model...' : 'Checking model...'}
-            </p>
+            <p className="mt-2 text-gray-700">Loading model...</p>
           </div>
         </div>
       )}
